@@ -1,0 +1,130 @@
+﻿@*@model  List<RentACar.Models.UnrentedView>*@
+@model List<RentACar.Models.UnrentedView>
+
+@{ 
+    ViewBag.Title = "Rent";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GO Rent | @ViewBag.Title</title>
+    <link rel="icon" type="image/x-icon" href="~/Content/Assets/home/logo.svg">
+    <link rel="stylesheet" href="~/Content/Assets/rent/style.css" />
+    <link rel="stylesheet" href="~/Content/Assets/home/logo.css" />
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo_group">
+                <a href="/Home/Index" class="logo_group">
+                    <img src="~/Content/Assets/home/seam.png" class="logo_image">
+                    <span class="logo_text">GO Rent</span>
+                </a>
+            </div>
+
+            <!-- Hamburger for mobile -->
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+            <nav class="menu">
+                <a href="~/Home/Index">Home</a>
+                <a href="/Register/Register">Register</a>
+                <a href="Rent" style="color:#fe6c0d;">Rent</a>
+                @*<a href="../clients/index.html">Clients</a>*@
+                <a href="/AllCars/AllCars">All Cars</a>
+                <a href="/AboutUs/Index">About us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="main-layout">
+        <!-- Cars Section -->
+        <section class="cars-section">
+            <h2>Нашите коли</h2>
+            @if (Model != null && Model.Any())
+            {
+                <div class="cars-placeholder">
+                    @foreach (var car in Model)
+                    {
+                        @*<a href="/Rent/CarForRent" class="car-card">*@
+                        <a href="@Url.Action("CarForRent", "Rent", new { id = car.license })" class="car-card">
+                            <img src="~/Content/Assets/img/@car.imageName" alt="@car.model">
+                            <h3>@car.brand @car.model</h3>
+
+                        </a>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="cars-placeholder">
+                    Няма свободни коли
+                </div>
+            }
+        </section>
+
+        <!-- Filters Sidebar -->
+        <aside class="filter-sidebar">
+            <h2>Филтри</h2>
+
+            <form class="filter-form" method="get" action="@Url.Action("Rent","Rent")">
+
+                <label for="brand">Марка</label>
+                <select id="brand" name="brand">
+                    <option value="">Всички</option>
+                    @foreach (var b in ViewBag.Brands)
+                    {
+                        <option value="@b" @(Request["brand"] == b ? "selected" : "")>@b</option>
+                    }
+                </select>
+
+                <label for="color">Цвят</label>
+                <select id="color" name="color">
+                    <option value="">Всички</option>
+                    @foreach (var c in ViewBag.Colors)
+                    {
+                        <option value="@c" @(Request["color"] == c ? "selected" : "")>@c</option>
+                    }
+                </select>
+
+                <label for="coupe">Купе</label>
+                <select id="coupe" name="coupe">
+                    <option value="">Всички</option>
+                    @foreach (var cp in ViewBag.Coupes)
+                    {
+                        <option value="@cp" @(Request["coupe"] == cp ? "selected" : "")>@cp</option>
+                    }
+                </select>
+
+                <label for="engine">Двигател</label>
+                <select id="engine" name="engine">
+                    <option value="">Всички</option>
+                    @foreach (var e in ViewBag.Engines)
+                    {
+                        <option value="@e" @(Request["engine"] == e ? "selected" : "")>@e</option>
+                    }
+                </select>
+
+                <button type="submit" class="filter-btn">Филтрирай</button>
+            </form>
+        </aside>
+
+    </main>
+
+    @if (TempData["Success"] != null)
+    {
+        <script>
+        alert('@TempData["Success"]');
+        </script>
+    }
+
+</body>
+</html>
+
+

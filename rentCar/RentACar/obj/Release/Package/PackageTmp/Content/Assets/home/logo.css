@@ -1,0 +1,19 @@
+﻿.logo_group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+}
+
+.logo_image {
+    height: 40px;
+    width: auto;
+    transform: scale(1.8);
+}
+
+.logo_text {
+    font-size: 24px;
+    text-decoration: none;
+    color: #000;
+    font-weight: bold;
+}

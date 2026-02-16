@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="rentacarDBModelStoreContainer" CdmEntityContainer="rentacarDBEntities">
+    <EntitySetMapping Name="cars">
+      <EntityTypeMapping TypeName="rentacarDBModel.cars">
+        <MappingFragment StoreEntitySet="cars">
+          <ScalarProperty Name="license" ColumnName="license" />
+          <ScalarProperty Name="taken" ColumnName="taken" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="clients">
+      <EntityTypeMapping TypeName="rentacarDBModel.clients">
+        <MappingFragment StoreEntitySet="clients">
+          <ScalarProperty Name="EGN" ColumnName="EGN" />
+          <ScalarProperty Name="first_name" ColumnName="first_name" />
+          <ScalarProperty Name="last_name" ColumnName="last_name" />
+          <ScalarProperty Name="mail" ColumnName="mail" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="register">
+      <EntityTypeMapping TypeName="rentacarDBModel.register">
+        <MappingFragment StoreEntitySet="register">
+          <ScalarProperty Name="license" ColumnName="license" />
+          <ScalarProperty Name="brand" ColumnName="brand" />
+          <ScalarProperty Name="model" ColumnName="model" />
+          <ScalarProperty Name="color" ColumnName="color" />
+          <ScalarProperty Name="engine" ColumnName="engine" />
+          <ScalarProperty Name="coupe" ColumnName="coupe" />
+          <ScalarProperty Name="price" ColumnName="price" />
+          <ScalarProperty Name="imageName" ColumnName="imageName" />
+          <ScalarProperty Name="createdDate" ColumnName="createdDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="rent">
+      <EntityTypeMapping TypeName="rentacarDBModel.rent">
+        <MappingFragment StoreEntitySet="rent">
+          <ScalarProperty Name="license" ColumnName="license" />
+          <ScalarProperty Name="date_rent" ColumnName="date_rent" />
+          <ScalarProperty Name="date_end" ColumnName="date_end" />
+          <ScalarProperty Name="EGN" ColumnName="EGN" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

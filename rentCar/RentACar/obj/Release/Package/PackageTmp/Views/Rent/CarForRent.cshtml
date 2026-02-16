@@ -1,0 +1,142 @@
+﻿@model RentACar.Models.RentView
+@{
+    ViewBag.Title = Model.license;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GO Rent | @ViewBag.Title</title>
+    <link rel="icon" type="image/x-icon" href="../../logo.svg">
+    <link rel="stylesheet" href="~/Content/Assets/rent/torent.css" />
+    <link rel="stylesheet" href="~/Content/Assets/home/logo.css" />
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <div class="logo_group">
+                <a href="/Home/Index" class="logo_group">
+                    <img src="~/Content/Assets/home/seam.png" class="logo_image">
+                    <span class="logo_text">GO Rent</span>
+                </a>
+            </div>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+            <nav class="menu">
+                <a href="~/Home/Index">Home</a>
+                <a href="~/Register/Register">Register</a>
+                <a href="~/Rent/Rent">Rent</a>
+                @*<a href="../../clients/index.html">Clients</a>*@
+                <a href="~/AllCars/AllCars">All Cars</a>
+                <a href="/AboutUs/Index">About us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="rent-page">
+        <div class="rent-container">
+            <section class="car-brands">
+                <div class="brand-card"><h3>@Model.brand</h3><p>Brand</p></div>
+                <div class="brand-card"><h3>@Model.model</h3><p>Model</p></div>
+                <div class="brand-card"><h3>@Model.engine</h3><p>Engine</p></div>
+                <div class="brand-card"><h3>@Model.color</h3><p>Color</p></div>
+                <div class="brand-card"><h3>@Model.coupe</h3><p>Coupe</p></div>
+            </section>
+
+            <section class="details-section">
+                <div class="left">
+                    <div class="rent-card">
+                        <h2>Rent</h2>
+
+                        <form action="/Rent/CarForRent" method="post">
+                            <div class="rent-fields">
+                                <div class="field">
+                                    <label>First Name</label>
+                                    <input type="text" name="FirstName" placeholder="Enter first name" required>
+                                </div>
+                                <div class="field">
+                                    <label>Last Name</label>
+                                    <input type="text" name="LastName" placeholder="Enter last name" required>
+                                </div>
+                                <div class="field">
+                                    <label>EGN</label>
+                                    <input type="text" name="EGN" placeholder="Enter EGN" required>
+                                </div>
+                            </div>
+
+                            <div class="rent-fields">
+                                <div class="field">
+                                    <label>From</label>
+                                    <input type="date" name="DateFrom" required>
+                                </div>
+                                <div class="field">
+                                    <label>To</label>
+                                    <input type="date" name="DateTo" required>
+                                </div>
+                                <div class="field">
+                                    <label>Days</label>
+                                    <input type="text" id="days" value="0" readonly style="text-align: center;">
+                                </div>
+                            </div>
+
+                            <div class="rent-fields">
+                                <div class="field">
+                                    <label>Total Price (Days × @Model.FormattedPrice)</label>
+                                    <input type="text" id="totalPrice" value="0" readonly style="text-align:center; font-weight:600;">
+                                </div>
+                            </div>
+
+                            <input type="hidden" name="License" value="@Model.license" />
+
+                            <button type="submit" class="rent-btn">Book Now</button>
+                        </form>
+
+                    </div>
+                </div>
+
+                <div class="right">
+                    <div class="image-box">
+                        <img src="~/Content/Assets/img/@Model.imageName" alt="Car Image">
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+const fromInput = document.querySelector('input[name="DateFrom"]');
+const toInput = document.querySelector('input[name="DateTo"]');
+const daysInput = document.getElementById("days");
+const totalPriceInput = document.getElementById("totalPrice");
+
+function calculateDaysAndPrice() {
+    const fromDate = new Date(fromInput.value);
+    const toDate = new Date(toInput.value);
+
+    if (!fromInput.value || !toInput.value) {
+        daysInput.value = 0;
+        totalPriceInput.value = 0 + " EURO";
+        return;
+    }
+
+    if (toDate >= fromDate) {
+        const days = Math.ceil((toDate - fromDate) / (1000 * 60 * 60 * 24)) + 1;
+        daysInput.value = days;
+        totalPriceInput.value = days * @Model.price + " EURO";
+    } else {
+        daysInput.value = 0;
+        totalPriceInput.value = 0 + " EURO";
+        alert("Невалидни дати..");
+        toInput.value = "";
+    }
+}
+
+fromInput.addEventListener("change", calculateDaysAndPrice);
+toInput.addEventListener("change", calculateDaysAndPrice);
+    </script>
+
+</body>
+</html>

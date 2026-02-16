@@ -1,0 +1,228 @@
+﻿@font-face {
+    font-family: 'SF Pro Display';
+    src: url('../../../fonts/SFProDisplay-Bold.woff2') format('woff2');
+}
+
+/* Reset & base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'SF Pro Display';
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #fff;
+}
+
+/* Navbar layout */
+.navbar {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+}
+
+/* Logo */
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #000;
+    text-decoration: none;
+}
+
+/* Menu */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+    .menu a {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+
+        .menu a:hover {
+            color: #fe6c0d;
+        }
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 140px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+    .dropdown-content a {
+        display: block;
+        padding: 10px;
+        color: #333;
+        text-decoration: none;
+    }
+
+        .dropdown-content a:hover {
+            background: #f7f7f7;
+            color: #c49a6c;
+        }
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Button */
+.btn {
+    background: #c49a6c;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+    .btn:hover {
+        background: #b1834e;
+    }
+
+/* Mobile menu */
+.menu-icon {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+#menu-toggle {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .menu {
+        position: absolute;
+        top: 65px;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+        padding: 10px 20px;
+        display: none;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+        .menu a, .dropdown {
+            width: 100%;
+            padding: 10px 0;
+        }
+
+    #menu-toggle:checked + .menu-icon + .menu {
+        display: flex;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+}
+
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+    margin-top: 15%;
+}
+
+    .input-grid input[type="text"] {
+        padding: 0.75rem;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+        .input-grid input[type="text"]:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+        }
+
+/* 🎯 Style the button */
+.add-btn {
+    padding: 0.75rem;
+    font-size: 1rem;
+    background-color: #fe6c0d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+    .add-btn:hover {
+        background-color: #d95a00;
+    }
+
+.input-wrapper {
+    position: relative; /* establishes a positioning context for the banner */
+}
+
+.error-banner {
+    position: absolute; /* absolute relative to .input-wrapper */
+    /*bottom: 50px; /* appear above the input */
+    top: 140px;
+    left: 50%; /* horizontal center */
+    transform: translateX(-50%);
+    background-color: rgb(211, 0, 0);
+    color: black;
+    padding: 10px 15px;
+    border-radius: 8px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.success-banner {
+    position: absolute; /* absolute relative to .input-wrapper */
+    /*bottom: 50px; /* appear above the input */
+    top: 140px;
+    left: 50%; /* horizontal center */
+    transform: translateX(-50%);
+    background-color: rgb(49, 211, 0);
+    color: black;
+    padding: 10px 15px;
+    border-radius: 8px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}

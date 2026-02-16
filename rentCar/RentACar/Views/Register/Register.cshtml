@@ -1,0 +1,77 @@
+﻿@model RentACar.Models.RegisterCarView
+@{
+    ViewBag.Title = "Register";
+}
+
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GO Rent | @ViewBag.Title</title>
+    <link rel="icon" type="image/x-icon" href="logo.svg">
+    <link rel="stylesheet" href="~/Content/Assets/register/style.css" />
+    <link rel="stylesheet" href="~/Content/Assets/home/logo.css" />s
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo_group">
+                <a href="/Home/Index" class="logo_group">
+                    <img src="~/Content/Assets/home/seam.png" class="logo_image">
+                    <span class="logo_text">GO Rent</span>
+                </a>
+            </div>
+
+            <!-- Hamburger for mobile -->
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+            <nav class="menu">
+                <a href="~/Home/Index">Home</a>
+                <a href="Register" style="color:#fe6c0d;">Register</a>
+                <a href="~/Rent/Rent">Rent</a>
+                @*<a href="../clients/index.html">Clients</a>*@
+                <a href="~/AllCars/AllCars">All Cars</a>
+                <a href="/AboutUs/Index">About us</a>
+        </div
+        </nav>
+        </div>
+    </header>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="input-wrapper">
+            <div class="error-banner">
+                @ViewBag.Error
+            </div>
+        </div>
+    }
+    else if(ViewBag.Success != null)
+    {
+        <div class="input-wrapper">
+            <div class="success-banner">
+                @ViewBag.Success
+            </div>
+        </div>
+    }
+
+    <form action="/Register/Register" method="post">
+        <div class="input-grid">
+            <input type="text" name="License" placeholder="Рег номер" required>
+            <input type="text" name="Brand" placeholder="Марка" required>
+            <input type="text" name="Model" placeholder="Модел" required>
+            <input type="text" name="Color" placeholder="Цвят" required>
+            <input type="text" name="Engine" placeholder="Двигател" required>
+            <input type="text" name="Coupe" placeholder="Купе" required>
+            <input type="text" name="ImageName" placeholder="Снимка" required>
+            <input type="text" name="Price" placeholder="Цена за ден" required>
+            <button class="add-btn">Добави</button>
+        </div>
+    </form>
+</body>
+</html>
+
+
+

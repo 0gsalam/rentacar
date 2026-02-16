@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="rentacarDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="cars">
+    <Key>
+      <PropertyRef Name="license" />
+    </Key>
+    <Property Name="license" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="taken" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="rent" Relationship="Self.FK_rent_cars" FromRole="cars" ToRole="rent" />
+  </EntityType>
+  <EntityType Name="clients">
+    <Key>
+      <PropertyRef Name="EGN" />
+    </Key>
+    <Property Name="EGN" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="first_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="last_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="mail" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="rent" Relationship="Self.FK_rent_clients" FromRole="clients" ToRole="rent" />
+  </EntityType>
+  <EntityType Name="register">
+    <Key>
+      <PropertyRef Name="license" />
+    </Key>
+    <Property Name="license" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="brand" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="model" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="color" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="engine" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="coupe" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="price" Type="Decimal" Precision="19" Scale="4" />
+    <Property Name="imageName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="createdDate" Type="DateTime" Precision="7" />
+    <NavigationProperty Name="rent" Relationship="Self.FK_rent_register" FromRole="register" ToRole="rent" />
+  </EntityType>
+  <EntityType Name="rent">
+    <Key>
+      <PropertyRef Name="license" />
+    </Key>
+    <Property Name="license" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="date_rent" Type="DateTime" Precision="0" />
+    <Property Name="date_end" Type="DateTime" Precision="0" />
+    <Property Name="EGN" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="cars" Relationship="Self.FK_rent_cars" FromRole="rent" ToRole="cars" />
+    <NavigationProperty Name="clients" Relationship="Self.FK_rent_clients" FromRole="rent" ToRole="clients" />
+    <NavigationProperty Name="register" Relationship="Self.FK_rent_register" FromRole="rent" ToRole="register" />
+  </EntityType>
+  <Association Name="FK_rent_cars">
+    <End Role="cars" Type="Self.cars" Multiplicity="1" />
+    <End Role="rent" Type="Self.rent" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="cars">
+        <PropertyRef Name="license" />
+      </Principal>
+      <Dependent Role="rent">
+        <PropertyRef Name="license" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_rent_clients">
+    <End Role="clients" Type="Self.clients" Multiplicity="0..1" />
+    <End Role="rent" Type="Self.rent" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="clients">
+        <PropertyRef Name="EGN" />
+      </Principal>
+      <Dependent Role="rent">
+        <PropertyRef Name="EGN" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_rent_register">
+    <End Role="register" Type="Self.register" Multiplicity="1" />
+    <End Role="rent" Type="Self.rent" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="register">
+        <PropertyRef Name="license" />
+      </Principal>
+      <Dependent Role="rent">
+        <PropertyRef Name="license" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="rentacarDBEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="cars" EntityType="Self.cars" />
+    <EntitySet Name="clients" EntityType="Self.clients" />
+    <EntitySet Name="register" EntityType="Self.register" />
+    <EntitySet Name="rent" EntityType="Self.rent" />
+    <AssociationSet Name="FK_rent_cars" Association="Self.FK_rent_cars">
+      <End Role="cars" EntitySet="cars" />
+      <End Role="rent" EntitySet="rent" />
+    </AssociationSet>
+    <AssociationSet Name="FK_rent_clients" Association="Self.FK_rent_clients">
+      <End Role="clients" EntitySet="clients" />
+      <End Role="rent" EntitySet="rent" />
+    </AssociationSet>
+    <AssociationSet Name="FK_rent_register" Association="Self.FK_rent_register">
+      <End Role="register" EntitySet="register" />
+      <End Role="rent" EntitySet="rent" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

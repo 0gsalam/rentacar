@@ -1,0 +1,173 @@
+﻿@model RentACar.Models.ClientInfo
+@{
+    ViewBag.Title = Model.License;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GO Rent | @ViewBag.Title - Admin</title>
+    <link rel="icon" type="image/x-icon" href="~/Content/Assets/home/logo.svg">
+    <link rel="stylesheet" href="~/Content/Assets/allcars/inserted/style.css" />
+    <link rel="stylesheet" href="~/Content/Assets/home/logo.css" />
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo_group">
+                <a href="/Home/Index" class="logo_group">
+                    <img src="~/Content/Assets/home/seam.png" class="logo_image">
+                    <span class="logo_text">GO Rent</span>
+                </a>
+            </div>
+
+            <!-- Hamburger for mobile -->
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+            <nav class="menu">
+                <a href="~/Home/Index">Home</a>
+                <a href="~/Register/Register">Register</a>
+                <a href="~/Rent/Rent">Rent</a>
+                @*<a href="../../../clients/index.html">Clients</a>*@
+                <a href="~/AllCars/AllCars">All Cars</a>
+                <a href="/AboutUs/Index">About us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN RENT PAGE CONTENT -->
+    <main class="rent-page">
+        <div class="rent-container">
+
+            <!-- Top car brand section -->
+            <section class="car-brands">
+                <div class="brand-card">
+                    <h3>@Session["Brand"]</h3>
+                    <p>Brand</p>
+                </div>
+                <div class="brand-card">
+                    <h3>@Session["Model"]</h3>
+                    <p>Model</p>
+                </div>
+                <div class="brand-card">
+                    <h3>@Session["Engine"]</h3>
+                    <p>Engine</p>
+                </div>
+                <div class="brand-card">
+                    <h3>@Session["Color"]</h3>
+                    <p>Color</p>
+                </div>
+                <div class="brand-card">
+                    <h3>@Session["Coupe"]</h3>
+                    <p>Coupe</p>
+                </div>
+            </section>
+
+            <!-- Middle info section -->
+            <section class="details-section">
+                <div class="left">
+                    <div class="rent-card">
+                        <h2>Rental Information</h2>
+                        <div class="rent-fields">
+                            <div class="field">
+                                <label>First Name</label>
+                                @if (Model.check == false)
+                                {
+                                    <input type="text" placeholder="@Model.first_name" disabled>
+                                }
+                                else
+                                {
+                                    <div class="field_2">
+                                        @Model.first_name
+                                    </div>
+                                }
+                            </div>
+                            <div class="field">
+                                <label>Last Name</label>
+                                @if (Model.check == false)
+                                {
+                                    <input type="text" placeholder="@Model.last_name" disabled>
+                                }
+                                else
+                                {
+                                    <div class="field_2">
+                                        @Model.last_name
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="rent-fields">
+                            <div class="field">
+                                <label>From</label>
+                                @if (Model.check == false)
+                                {
+                                    <input type="date" value="@(Model.date_rent?.ToString("yyyy-MM-dd") ?? "")" disabled>
+                                }
+                                else
+                                {
+                                    <div class="field_2">
+                                        <span>@(Model.date_rent?.ToString("dd.MM.yyyy") ?? "") г.</span>
+                                    </div>
+                                }
+                            </div>
+                            <div class="field">
+                                <label>To</label>
+                                @if (Model.check == false)
+                                {
+                                    <input type="date" value="@(Model.date_end?.ToString("yyyy-MM-dd") ?? "")" disabled>
+                                }
+                                else
+                                {
+                                    <div class="field_2">
+                                        <span>@(Model.date_end?.ToString("dd.MM.yyyy") ?? "") г.</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="rent-fields">
+                            <div class="field">
+                                @if (Model.Days == 1)
+                                {
+                                    var text = "day";
+                                    <label>Total Price (@Model.Days @text x @Model.Price)</label>
+                                }
+                                else
+                                {
+                                    var text = "days";
+                                    <label>Total Price (@Model.Days @text x @Model.Price)</label>
+                                }
+                                @if (Model.check == false)
+                                {
+                                    <input type="text" placeholder="0" style="text-align:center;" disabled>
+                                }
+                                else
+                                {
+                                    <div class="field_2">
+                                        <span style="text-align:center; font-weight:600;">@Model.PricePD EURO</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right">
+                    <div class="image-box">
+                        <img src="~/Content/Assets/img/@Session["Image"]" alt="Car Image">
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>
+

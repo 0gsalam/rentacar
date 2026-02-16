@@ -1,0 +1,58 @@
+﻿@model  List<RentACar.Models.CarView>
+
+@{ 
+    ViewBag.Title = "All Cars";
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GO Rent | @ViewBag.Title</title>
+    <link rel="icon" type="image/x-icon" href="~/Content/Assets/home/logo.svg">
+    <link rel="stylesheet" href="~/Content/Assets/allcars/style.css" />
+    <link rel="stylesheet" href="~/Content/Assets/home/logo.css" />
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo_group">
+                <a href="/Home/Index" class="logo_group">
+                    <img src="~/Content/Assets/home/seam.png" class="logo_image">
+                    <span class="logo_text">GO Rent</span>
+                </a>
+            </div>
+
+            <!-- Hamburger for mobile -->
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+            <nav class="menu">
+                <a href="~/Home/Index">Home</a>
+                <a href="~/Register/Register">Register</a>
+                <a href="~/Rent/Rent">Rent</a>
+                @*<a href="../clients/index.html">Clients</a>*@
+                <a href="AllCars" style="color:#fe6c0d;">All Cars</a>
+                <a href="/AboutUs/Index">About us</a>
+        </div>
+        </nav>
+        </div>
+    </header>
+    <div class="image-grid">
+        @foreach (var car in Model)
+        {
+            <div class="image-item">
+                <a href="@Url.Action("Inserted","Inserted",new {carId=car.License})">
+                    <img src="~/Content/Assets/img/@car.Image" alt="@car.Name" draggable="false">
+                </a>
+                <span class="car_text">@car.Name</span>
+            </div>
+        }
+    </div>
+
+</body>
+</html>

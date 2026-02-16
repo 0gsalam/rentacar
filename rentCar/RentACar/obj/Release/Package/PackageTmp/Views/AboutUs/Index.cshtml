@@ -1,0 +1,65 @@
+﻿@{
+    ViewBag.Title = "About us";
+}
+
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GO Rent | @ViewBag.Title</title>
+    <link rel="icon" type="image/x-icon" href="~/Content/Assets/home/logo.svg">
+    <link rel="stylesheet" href="~/Content/Assets/about/style.css" />
+    <link rel="stylesheet" href="~/Content/Assets/home/logo.css" />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="logo_group">
+                <a href="/Home/Index" class="logo_group">
+                    <img src="~/Content/Assets/home/seam.png" class="logo_image">
+                    <span class="logo_text">GO Rent</span>
+                </a>
+            </div>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+            <nav class="menu">
+                <a href="~/Home/Index">Home</a>
+                <a href="~/Register/Register">Register</a>
+                <a href="~/Rent/Rent">Rent</a>
+                <a href="~/AllCars/AllCars">All Cars</a>
+                <a href="Index" style="color:#fe6c0d;">About us</a>
+        </div>
+        </nav>
+        </div>
+    </header>
+
+    <div class="devs">
+        <span>Developers</span>
+    </div>
+
+    <div class="con">
+        <div class="card">
+            <div class="column">
+                <h3>Front-end</h3>
+                <span style="color:rgb(31, 102, 196)">Martin Hristov</span>
+            </div>
+
+            <div class="column">
+                <h3>Back-end</h3>
+                <span style="color:rgb(196, 64, 31)">Dragan Draganov</span>
+                <span style="color:rgb(31, 102, 196)">Martin Hristov</span>
+            </div>
+
+            <div class="column">
+                <h3>Designers</h3>
+                <span style="color:rgb(224, 155, 6)">Ivan Gacov</span>
+                <span style="color:rgb(158, 17, 158)">Ivayla Marincheva</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
